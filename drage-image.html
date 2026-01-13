@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drag & Zoom afbeelding</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background-color: #000;
+        cursor: grab;
+      }
+
+      .image-wrapper {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .image-wrapper img {
+        width: 150%;
+        height: 150%;
+        object-fit: cover;
+        position: absolute;
+        top: 0;
+        left: 0;
+        transform: translate(0, 0) scale(1);
+        transition: transform 0.05s linear;
+        will-change: transform;
+        animation: fadeZoom 2s ease-out forwards;
+      }
+
+      @keyframes fadeZoom {
+        0% {
+          opacity: 0;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1.2);
+        } /* meer zoom effect */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="image-wrapper">
+      <img src="krant.jpeg" alt="Krantenartikel" />
+    </div>
+    <script>
+      const img = document.querySelector(".image-wrapper img");
+
+      let isDragging = false;
+      let startX = 0,
+        startY = 0;
+      let currentX = 0,
+        currentY = 0;
+
+      const scale = 1.8; // hoeveel ingezoomd
+
+      // Zet begin-zoom
+      img.style.transform = `translate(0px, 0px) scale(${scale})`;
+
+      img.addEventListener("mousedown", (e) => {
+        isDragging = true;
+        startX = e.clientX - currentX;
+        startY = e.clientY - currentY;
+        document.body.style.cursor = "grabbing";
+      });
+
+      window.addEventListener("mousemove", (e) => {
+        if (!isDragging) return;
+
+        currentX = e.clientX - startX;
+        currentY = e.clientY - startY;
+
+        img.style.transform = `translate(${currentX}px, ${currentY}px) scale(${scale})`;
+      });
+
+      window.addEventListener("mouseup", () => {
+        isDragging = false;
+        document.body.style.cursor = "grab";
+      });
+
+      // Touch (telefoon / tablet)
+      img.addEventListener("touchstart", (e) => {
+        isDragging = true;
+        const touch = e.touches[0];
+        startX = touch.clientX - currentX;
+        startY = touch.clientY - currentY;
+      });
+
+      window.addEventListener("touchmove", (e) => {
+        if (!isDragging) return;
+
+        const touch = e.touches[0];
+        currentX = touch.clientX - startX;
+        currentY = touch.clientY - startY;
+
+        img.style.transform = `translate(${currentX}px, ${currentY}px) scale(${scale})`;
+      });
+
+      window.addEventListener("touchend", () => {
+        isDragging = false;
+      });
+    </script>
+  </body>
+</html>

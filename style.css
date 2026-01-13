@@ -1,0 +1,125 @@
+/* Overlay instructie bovenaan */
+#hand-hint {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 22px;
+  font-family: sans-serif;
+  z-index: 2000;
+  background-color: rgba(0, 0, 0, 0.5);
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #222;
+  margin: 0;
+  overflow: hidden;
+}
+
+.container {
+  display: flex;
+  gap: 10vw;
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+
+/* Ogen - groter */
+.eye {
+  width: 35vw;
+  height: 35vw;
+  max-width: 250px;
+  max-height: 250px;
+  min-width: 100px;
+  min-height: 100px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #e0e0ff);
+  border-radius: 50%;
+  border: 4px solid #333;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.eye::before {
+  content: "";
+  position: absolute;
+  top: -5%;
+  left: 10%;
+  width: 80%;
+  height: 15%;
+  border-top: 4px solid #333;
+  border-radius: 50%;
+  transform: rotate(-5deg);
+  z-index: 5;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 30%;
+  left: 30%;
+  width: 40%;
+  height: 40%;
+  background-color: #3399ff;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.eye .pupil {
+  position: absolute;
+  top: 40%;
+  left: 40%;
+  width: 20%;
+  height: 20%;
+  background-color: black;
+  border-radius: 50%;
+  z-index: 3;
+  transition: all 0.1s;
+}
+
+.eye .glans {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 15%;
+  height: 15%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 255, 255, 0.8),
+    transparent 70%
+  );
+  border-radius: 50%;
+  z-index: 4;
+}
+
+.eye.blink {
+  height: 20vw;
+  min-height: 30px;
+}
+
+.eye.blink .pupil {
+  top: 25%;
+  height: 15%;
+}
+
+/* Webcam canvas */
+#webcam-canvas {
+  position: fixed;
+  bottom: 5%;
+  right: 5%;
+  width: 25vw;
+  height: 25vw;
+  max-width: 200px;
+  max-height: 200px;
+  border: 2px solid white;
+  z-index: 1000;
+}
